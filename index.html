@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Retro Pong - AI Challenge</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <div id="game-container">
+        <canvas id="pongCanvas" width="800" height="600"></canvas>
+        <div class="scanlines"></div>
+        
+        <div id="score-board">
+            <span id="player-score">0</span>
+            <span id="computer-score">0</span>
+        </div>
+
+        <div id="controls-hint">USE UP/DOWN ARROWS TO MOVE</div>
+
+        <!-- Start Menu -->
+        <div id="menu-overlay" class="overlay">
+            <h1>NEON PONG</h1>
+            <div class="btn-group">
+                <button class="easy" onclick="startGame('easy')">Easy</button>
+                <button class="medium" onclick="startGame('medium')">Medium</button>
+                <button class="hard" onclick="startGame('hard')">Hard</button>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pause-overlay" class="overlay hidden">
+            <h1 id="pause-title">PAUSED</h1>
+            <div class="btn-group">
+                <button onclick="resumeGame()">Resume</button>
+                <button onclick="resetGame()">Main Menu</button>
+            </div>
+        </div>
+
+        <!-- Game Over Menu -->
+        <div id="game-over-overlay" class="overlay hidden">
+            <h1 id="winner-text">PLAYER WINS!</h1>
+            <div class="btn-group">
+                <button onclick="restartGame()">Play Again</button>
+                <button onclick="resetGame()">Main Menu</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
